@@ -862,6 +862,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
 addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
+addEventListener('contextmenu',e=>e.preventDefault()); // right-drag looks around, never opens the browser menu
 let drag=null; const pinch=new Map(); let pinchD=0;
 canvas.addEventListener('pointerdown',e=>{ if(!started) return; canvas.focus(); if(e.pointerType==='touch'){ if(!joy&&!pinch.size&&e.clientX<innerWidth*.45) return startJoy(e); pinch.set(e.pointerId,[e.clientX,e.clientY]); if(pinch.size===2){ const [a,b]=[...pinch.values()]; pinchD=Math.hypot(a[0]-b[0],a[1]-b[1]); } } drag={id:e.pointerId,x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove',e=>{ if(pinch.has(e.pointerId)){ pinch.set(e.pointerId,[e.clientX,e.clientY]); if(pinch.size===2){ const [a,b]=[...pinch.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); cam.dist=clamp(cam.dist*pinchD/d,3.5,14); pinchD=d; return; } }
